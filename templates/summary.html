@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resumen del documento</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0f1115;
+      --surface: #171a21;
+      --text: #e6e8ee;
+      --muted: #a6adbb;
+      --accent: #5b8cff;
+      --accent-2: #31c48d;
+      --border: #2a2f3a;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+      --max-width: 980px;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 40px 24px 20px;
+      background: radial-gradient(circle at top, rgba(91, 140, 255, 0.2), transparent 60%);
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .title {
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 700;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .tldr {
+      margin-top: 24px;
+      background: var(--surface);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .tldr h2 {
+      margin: 0 0 16px;
+      font-size: 1.2rem;
+    }
+
+    .tldr ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      background: rgba(91, 140, 255, 0.2);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(91, 140, 255, 0.4);
+    }
+
+    main {
+      padding: 0 24px 40px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 24px 0;
+    }
+
+    .search {
+      flex: 1;
+      min-width: 220px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .section {
+      margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section h3 {
+      margin-top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .toggle {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .highlight {
+      background: rgba(49, 196, 141, 0.2);
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    footer {
+      padding: 20px 24px 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container hero">
+      <div class="title">Resumen del documento</div>
+      <div class="meta">Actualizado: <span id="updated">2025-01-01</span> · Idioma: <span id="language">ES</span></div>
+      <section class="tldr" aria-label="Resumen TL;DR">
+        <h2>TL;DR</h2>
+        <ul id="tldr-list">
+          <li>Idea principal en una frase clara y concreta.</li>
+          <li>Hallazgo clave con impacto medible.</li>
+          <li>Recomendación prioritaria para actuar.</li>
+        </ul>
+        <div class="chips" id="topic-chips">
+          <span class="chip">Estrategia</span>
+          <span class="chip">Riesgo</span>
+          <span class="chip">Oportunidad</span>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="toolbar">
+        <input class="search" type="search" placeholder="Buscar en el resumen..." aria-label="Buscar" />
+      </div>
+
+      <article class="section" data-section>
+        <h3>
+          Contexto
+          <button class="toggle" type="button">Colapsar</button>
+        </h3>
+        <div class="content">
+          <p>Introduce el objetivo del documento y el marco general del análisis.</p>
+        </div>
+      </article>
+
+      <article class="section" data-section>
+        <h3>
+          Hallazgos clave
+          <button class="toggle" type="button">Colapsar</button>
+        </h3>
+        <div class="content">
+          <p>Describe los puntos más relevantes con términos <span class="highlight">resaltados</span>.</p>
+        </div>
+      </article>
+
+      <article class="section" data-section>
+        <h3>
+          Implicaciones
+          <button class="toggle" type="button">Colapsar</button>
+        </h3>
+        <div class="content">
+          <p>Explica el impacto y las decisiones que se derivan de los hallazgos.</p>
+        </div>
+      </article>
+
+      <article class="section" data-section>
+        <h3>
+          Riesgos o limitaciones
+          <button class="toggle" type="button">Colapsar</button>
+        </h3>
+        <div class="content">
+          <p>Incluye advertencias, incertidumbres o supuestos clave.</p>
+        </div>
+      </article>
+
+      <article class="section" data-section>
+        <h3>
+          Recomendaciones
+          <button class="toggle" type="button">Colapsar</button>
+        </h3>
+        <div class="content">
+          <p>Propone acciones concretas, priorizadas y alineadas al TL;DR.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">Generado por el agente IA · HTML continuo optimizado para lectura.</div>
+  </footer>
+
+  <script>
+    const toggles = document.querySelectorAll("[data-section] .toggle");
+
+    toggles.forEach((toggle) => {
+      toggle.addEventListener("click", () => {
+        const section = toggle.closest("[data-section]");
+        const content = section.querySelector(".content");
+        const isHidden = content.hasAttribute("hidden");
+
+        if (isHidden) {
+          content.removeAttribute("hidden");
+          toggle.textContent = "Colapsar";
+        } else {
+          content.setAttribute("hidden", "");
+          toggle.textContent = "Expandir";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
